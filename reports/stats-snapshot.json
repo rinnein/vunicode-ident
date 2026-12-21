@@ -1,19 +1,47 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-21",
   "files": {
     "lib.rs": {
       "budget": 22,
       "mainline_apis": 2,
-      "proof_all": 82,
-      "proof_to_exec_ratio": 7.364,
-      "rust_mode": 59,
-      "spec_all": 80,
+      "proof_all": 96,
+      "proof_to_exec_ratio": 8.182,
+      "rust_mode": 69,
+      "spec_all": 84,
       "trusted": 0,
       "unplanned": 0,
       "unverified": 0,
       "verified_apis": 2,
       "verified_exec": 22,
       "verified_pct": 100.0
+    },
+    "specs/ranges.rs": {
+      "budget": 0,
+      "mainline_apis": 0,
+      "proof_all": 83,
+      "proof_to_exec_ratio": 170.0,
+      "rust_mode": 26,
+      "spec_all": 87,
+      "trusted": 0,
+      "unplanned": 0,
+      "unverified": 0,
+      "verified_apis": 0,
+      "verified_exec": 0,
+      "verified_pct": 0.0
+    },
+    "specs/ucd.rs": {
+      "budget": 0,
+      "mainline_apis": 0,
+      "proof_all": 0,
+      "proof_to_exec_ratio": 0.0,
+      "rust_mode": 362,
+      "spec_all": 0,
+      "trusted": 0,
+      "unplanned": 0,
+      "unverified": 0,
+      "verified_apis": 0,
+      "verified_exec": 0,
+      "verified_pct": 0.0
     },
     "tables.rs": {
       "budget": 12,
@@ -30,14 +58,14 @@
       "verified_pct": 100.0
     }
   },
-  "sha": "1f8251aacda706689ed8cac0dcf4d06347b9e3be",
+  "sha": "845f33a1410bc687c6506cc0f56356a73ce54d31",
   "totals": {
     "budget": 34,
     "mainline_apis": 2,
-    "proof_all": 85,
-    "proof_to_exec_ratio": 4.853,
-    "rust_mode": 76,
-    "spec_all": 80,
+    "proof_all": 182,
+    "proof_to_exec_ratio": 10.382,
+    "rust_mode": 474,
+    "spec_all": 171,
     "trusted": 0,
     "unplanned": 0,
     "unverified": 0,

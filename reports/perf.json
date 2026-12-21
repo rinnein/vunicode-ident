@@ -2,14 +2,14 @@
   "errors": 0,
   "modules": [
     {
-      "module": "<root>",
-      "ms": 6699,
-      "rlimit": 12917171
+      "module": "ranges",
+      "ms": 1047,
+      "rlimit": 1495781
     },
     {
-      "module": "ranges",
-      "ms": 673,
-      "rlimit": 1304056
+      "module": "<root>",
+      "ms": 1109,
+      "rlimit": 1343247
     },
     {
       "module": "tables",
@@ -17,8 +17,8 @@
       "rlimit": 977
     }
   ],
-  "rlimit": 14222208,
-  "smt_run_ms": 7374,
-  "verified": 32,
-  "wall_ms": 8468
+  "rlimit": 2840009,
+  "smt_run_ms": 2157,
+  "verified": 35,
+  "wall_ms": 3524
 }
