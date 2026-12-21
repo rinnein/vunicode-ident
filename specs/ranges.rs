@@ -28,6 +28,53 @@ pub proof fn lemma_xid_ranges(ch: char)
     lemma_membership(ch, false);
 }
 
+pub proof fn lemma_xid_range_bounds(ranges: Seq<(u32, u32)>, i: int)
+    requires
+        ranges == XID_START@ || ranges == XID_CONTINUE@,
+        0 <= i < ranges.len(),
+    ensures
+        ranges[i].0 <= ranges[i].1 <= 0x10ffff,
+        ranges[i].1 < 0xd800 || 0xe000 <= ranges[i].0,
+        i + 1 < ranges.len() ==> ranges[i].1 as int + 1 < ranges[i + 1].0,
+{
+    assert(well_formed(true)) by {
+        reveal(XID_START);
+        assert(well_formed(true)) by (compute_only);
+    }
+    assert(well_formed(false)) by {
+        reveal(XID_CONTINUE);
+        assert(well_formed(false)) by (compute_only);
+    }
+    let start = ranges == XID_START@;
+    lemma_checked(|j: int| valid_entry(start, j), 0, ranges.len() as int, i);
+}
+
+pub proof fn lemma_xid_range_order(ranges: Seq<(u32, u32)>, i: int, j: int)
+    requires
+        ranges == XID_START@ || ranges == XID_CONTINUE@,
+        0 <= i < j < ranges.len(),
+    ensures ranges[i].1 as int + 1 < ranges[j].0,
+    decreases j - i,
+{
+    lemma_xid_range_bounds(ranges, i);
+    if i + 1 < j {
+        lemma_xid_range_bounds(ranges, i + 1);
+        lemma_xid_range_order(ranges, i + 1, j);
+    }
+}
+
+spec fn valid_entry(start: bool, i: int) -> bool {
+    let ranges = xid_ranges(start);
+    let (lo, hi) = ranges[i];
+    &&& lo <= hi <= 0x10ffff
+    &&& (hi < 0xd800 || 0xe000 <= lo)
+    &&& (i + 1 >= ranges.len() || hi as int + 1 < ranges[i + 1].0)
+}
+
+spec fn well_formed(start: bool) -> bool {
+    checked(|i: int| valid_entry(start, i), 0, xid_ranges(start).len() as int)
+}
+
 #[verifier::memoize]
 spec fn xid_ranges(start: bool) -> Seq<(u32, u32)> {
     if start { XID_START@ } else { XID_CONTINUE@ }

@@ -275,7 +275,7 @@ mod ranges;
 #[path = "../specs/ucd.rs"]
 pub mod ucd;
 #[cfg(verus_keep_ghost)]
-pub use ranges::{in_xid_ranges, lemma_xid_ranges};
+pub use ranges::{in_xid_ranges, lemma_xid_range_bounds, lemma_xid_range_order, lemma_xid_ranges};
 
 #[cfg(verus_keep_ghost)]
 use crate::tables::{LEAF_DATA, TRIE_CONTINUE_DATA, TRIE_START_DATA};
@@ -391,6 +391,15 @@ spec fn ascii_agrees(code: int) -> bool {
     &&& (continue_byte(code / 8) >> shift & 1) == 0
 }
 
+pub proof fn lemma_ascii_xid(ch: char)
+    requires (ch as int) < 128,
+    ensures
+        spec_is_xid_start(ch) == ('A' <= ch <= 'Z' || 'a' <= ch <= 'z'),
+        spec_is_xid_continue(ch) == (spec_is_xid_start(ch) || '0' <= ch <= '9' || ch == '_'),
+{
+    lemma_ascii(ch);
+}
+
 proof fn lemma_ascii(ch: char)
     requires (ch as int) < 128,
     ensures spec_is_xid_start(ch) == ('A' <= ch <= 'Z' || 'a' <= ch <= 'z'),
@@ -482,9 +491,14 @@ proof fn lemma_start_bounds()
             LEAF_START as int + (#[trigger] TRIE_START_DATA@[i]) as int * (CHUNK as int / 2) + CHUNK <= LEAF_DATA@.len(),
         forall|i: int| 0 <= i < 511 ==> #[trigger] TRIE_START_DATA@[i] <= 250,
 {
-    reveal(TRIE_START_DATA);
-    assert(TRIE_START_DATA@[ZERO_START as int] == 0) by (compute_only);
-    assert(checked(|j: int| TRIE_START_DATA@[j] <= 250, 0, 511)) by (compute_only);
+    assert(TRIE_START_DATA@[ZERO_START as int] == 0) by {
+        reveal(TRIE_START_DATA);
+        assert(TRIE_START_DATA@[ZERO_START as int] == 0) by (compute_only);
+    }
+    assert(checked(|j: int| TRIE_START_DATA@[j] <= 250, 0, 511)) by {
+        reveal(TRIE_START_DATA);
+        assert(checked(|j: int| TRIE_START_DATA@[j] <= 250, 0, 511)) by (compute_only);
+    }
     assert forall|i: int| 0 <= i < 511 implies #[trigger] TRIE_START_DATA@[i] <= 250 by {
         lemma_checked(|j: int| TRIE_START_DATA@[j] <= 250, 0, 511, i);
     }
@@ -497,9 +511,14 @@ proof fn lemma_continue_bounds()
             LEAF_CONTINUE as int + (#[trigger] TRIE_CONTINUE_DATA@[i]) as int * (CHUNK as int / 2) + CHUNK <= LEAF_DATA@.len(),
         forall|i: int| 0 <= i < 1793 ==> #[trigger] TRIE_CONTINUE_DATA@[i] <= 154,
 {
-    reveal(TRIE_CONTINUE_DATA);
-    assert(TRIE_CONTINUE_DATA@[ZERO_CONTINUE as int] == 0) by (compute_only);
-    assert(checked(|j: int| TRIE_CONTINUE_DATA@[j] <= 154, 0, 1793)) by (compute_only);
+    assert(TRIE_CONTINUE_DATA@[ZERO_CONTINUE as int] == 0) by {
+        reveal(TRIE_CONTINUE_DATA);
+        assert(TRIE_CONTINUE_DATA@[ZERO_CONTINUE as int] == 0) by (compute_only);
+    }
+    assert(checked(|j: int| TRIE_CONTINUE_DATA@[j] <= 154, 0, 1793)) by {
+        reveal(TRIE_CONTINUE_DATA);
+        assert(checked(|j: int| TRIE_CONTINUE_DATA@[j] <= 154, 0, 1793)) by (compute_only);
+    }
     assert forall|i: int| 0 <= i < 1793 implies #[trigger] TRIE_CONTINUE_DATA@[i] <= 154 by {
         lemma_checked(|j: int| TRIE_CONTINUE_DATA@[j] <= 154, 0, 1793, i);
     }
