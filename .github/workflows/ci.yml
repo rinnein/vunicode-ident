@@ -3,6 +3,12 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  ucd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare XID ranges with Unicode DerivedCoreProperties
+        run: sh xtask/check-ucd.sh
   check:
     runs-on: [self-hosted, verikit]
     steps:
