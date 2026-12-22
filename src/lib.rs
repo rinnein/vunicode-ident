@@ -269,11 +269,9 @@
 mod tables;
 
 #[cfg(verus_keep_ghost)]
-#[path = "../specs/ranges.rs"]
 mod ranges;
 #[cfg(verus_keep_ghost)]
-#[path = "../specs/ucd.rs"]
-pub mod ucd;
+mod ucd;
 #[cfg(verus_keep_ghost)]
 pub use ranges::{in_xid_ranges, lemma_xid_range_bounds, lemma_xid_range_order, lemma_xid_ranges};
 
@@ -389,15 +387,6 @@ spec fn ascii_agrees(code: int) -> bool {
     &&& cont == (letter(code) || 48 <= code <= 57 || code == 95)
     &&& (start_byte(code / 8) >> shift & 1) == 0
     &&& (continue_byte(code / 8) >> shift & 1) == 0
-}
-
-pub proof fn lemma_ascii_xid(ch: char)
-    requires (ch as int) < 128,
-    ensures
-        spec_is_xid_start(ch) == ('A' <= ch <= 'Z' || 'a' <= ch <= 'z'),
-        spec_is_xid_continue(ch) == (spec_is_xid_start(ch) || '0' <= ch <= '9' || ch == '_'),
-{
-    lemma_ascii(ch);
 }
 
 proof fn lemma_ascii(ch: char)

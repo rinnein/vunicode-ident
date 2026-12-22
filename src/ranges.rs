@@ -1,5 +1,5 @@
 use super::*;
-use crate::ucd::{XID_CONTINUE, XID_START};
+use crate::ucd::{xid_continue, xid_start};
 
 verus! {
 
@@ -9,17 +9,17 @@ pub open spec fn in_xid_ranges(ch: char, ranges: Seq<(u32, u32)>) -> bool {
 
 pub proof fn lemma_xid_ranges(ch: char)
     ensures
-        spec_is_xid_start(ch) == in_xid_ranges(ch, XID_START@),
-        spec_is_xid_continue(ch) == in_xid_ranges(ch, XID_CONTINUE@),
+        spec_is_xid_start(ch) == in_xid_ranges(ch, xid_start()),
+        spec_is_xid_continue(ch) == in_xid_ranges(ch, xid_continue()),
 {
     assert(entries_agree(true)) by {
-        reveal(XID_START);
+        reveal(xid_start());
         reveal(TRIE_START_DATA);
         reveal(LEAF_DATA);
         assert(entries_agree(true)) by (compute_only);
     }
     assert(entries_agree(false)) by {
-        reveal(XID_CONTINUE);
+        reveal(xid_continue());
         reveal(TRIE_CONTINUE_DATA);
         reveal(LEAF_DATA);
         assert(entries_agree(false)) by (compute_only);
@@ -30,7 +30,7 @@ pub proof fn lemma_xid_ranges(ch: char)
 
 pub proof fn lemma_xid_range_bounds(ranges: Seq<(u32, u32)>, i: int)
     requires
-        ranges == XID_START@ || ranges == XID_CONTINUE@,
+        ranges == xid_start() || ranges == xid_continue(),
         0 <= i < ranges.len(),
     ensures
         ranges[i].0 <= ranges[i].1 <= 0x10ffff,
@@ -38,20 +38,20 @@ pub proof fn lemma_xid_range_bounds(ranges: Seq<(u32, u32)>, i: int)
         i + 1 < ranges.len() ==> ranges[i].1 as int + 1 < ranges[i + 1].0,
 {
     assert(well_formed(true)) by {
-        reveal(XID_START);
+        reveal(xid_start());
         assert(well_formed(true)) by (compute_only);
     }
     assert(well_formed(false)) by {
-        reveal(XID_CONTINUE);
+        reveal(xid_continue());
         assert(well_formed(false)) by (compute_only);
     }
-    let start = ranges == XID_START@;
+    let start = ranges == xid_start();
     lemma_checked(|j: int| valid_entry(start, j), 0, ranges.len() as int, i);
 }
 
 pub proof fn lemma_xid_range_order(ranges: Seq<(u32, u32)>, i: int, j: int)
     requires
-        ranges == XID_START@ || ranges == XID_CONTINUE@,
+        ranges == xid_start() || ranges == xid_continue(),
         0 <= i < j < ranges.len(),
     ensures ranges[i].1 as int + 1 < ranges[j].0,
     decreases j - i,
@@ -77,7 +77,7 @@ spec fn well_formed(start: bool) -> bool {
 
 #[verifier::memoize]
 spec fn xid_ranges(start: bool) -> Seq<(u32, u32)> {
-    if start { XID_START@ } else { XID_CONTINUE@ }
+    if start { xid_start() } else { xid_continue() }
 }
 
 spec fn entries_agree(start: bool) -> bool {
