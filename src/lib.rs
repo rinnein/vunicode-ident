@@ -267,23 +267,26 @@
 
 #[rustfmt::skip]
 mod tables;
-
 #[cfg(verus_keep_ghost)]
 mod ranges;
 #[cfg(verus_keep_ghost)]
 mod ucd;
-#[cfg(verus_keep_ghost)]
-pub use ranges::{in_xid_ranges, lemma_xid_range_bounds, lemma_xid_range_order, lemma_xid_ranges};
 
-#[cfg(verus_keep_ghost)]
-use crate::tables::{LEAF_DATA, TRIE_CONTINUE_DATA, TRIE_START_DATA};
 use vstd::prelude::*;
 
+#[cfg(verus_keep_ghost)]
+pub use crate::ranges::{
+    in_xid_ranges, lemma_xid_range_bounds, lemma_xid_range_order, lemma_xid_ranges,
+};
 pub use crate::tables::UNICODE_VERSION;
 use crate::tables::{
     ASCII_CONTINUE, ASCII_START, CHUNK, LEAF, LEAF_CONTINUE, LEAF_START, TRIE_CONTINUE, TRIE_START,
     ZERO_CONTINUE, ZERO_START,
 };
+#[cfg(verus_keep_ghost)]
+use crate::tables::{LEAF_DATA, TRIE_CONTINUE_DATA, TRIE_START_DATA};
+#[cfg(verus_keep_ghost)]
+pub use crate::ucd::{xid_continue, xid_start};
 
 verus! {
 #[verifier::memoize]

@@ -1,3 +1,5 @@
+use vstd::prelude::*;
+
 use super::*;
 use crate::ucd::{xid_continue, xid_start};
 
@@ -13,13 +15,13 @@ pub proof fn lemma_xid_ranges(ch: char)
         spec_is_xid_continue(ch) == in_xid_ranges(ch, xid_continue()),
 {
     assert(entries_agree(true)) by {
-        reveal(xid_start());
+        reveal(xid_start);
         reveal(TRIE_START_DATA);
         reveal(LEAF_DATA);
         assert(entries_agree(true)) by (compute_only);
     }
     assert(entries_agree(false)) by {
-        reveal(xid_continue());
+        reveal(xid_continue);
         reveal(TRIE_CONTINUE_DATA);
         reveal(LEAF_DATA);
         assert(entries_agree(false)) by (compute_only);
@@ -38,11 +40,11 @@ pub proof fn lemma_xid_range_bounds(ranges: Seq<(u32, u32)>, i: int)
         i + 1 < ranges.len() ==> ranges[i].1 as int + 1 < ranges[i + 1].0,
 {
     assert(well_formed(true)) by {
-        reveal(xid_start());
+        reveal(xid_start);
         assert(well_formed(true)) by (compute_only);
     }
     assert(well_formed(false)) by {
-        reveal(xid_continue());
+        reveal(xid_continue);
         assert(well_formed(false)) by (compute_only);
     }
     let start = ranges == xid_start();

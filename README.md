@@ -14,8 +14,9 @@ used to initialize the upstream-layout statics (10,408 bytes in the size test).
   bit inclusion across the actual leaf windows, reusing shared offset pairs.
 - For every Rust `char`, `lemma_xid_ranges(ch)` proves that each predicate is
   true **if and only if** the code point belongs to one of the inclusive
-  Unicode 18.0 specification ranges, respectively.
-  This covers the gaps between ranges as well as the first and last code points.
+  Unicode 18.0 specification ranges in `xid_start()` or `xid_continue()`,
+  respectively. This covers the gaps between ranges as well as the first and
+  last code points.
 - For either reference table, `lemma_xid_range_bounds(ranges, i)` proves that
   each interval is nonempty, stays within the scalar domain and excludes
   surrogates. `lemma_xid_range_order(ranges, i, j)` proves that for `i < j`
@@ -23,7 +24,7 @@ used to initialize the upstream-layout statics (10,408 bytes in the size test).
   character therefore belongs to exactly one interval in that table.
 
 The Unicode 18.0 reference ranges are specification-only data in `src/ucd.rs`;
-they are not part of the executable library or its public API. Verus proves
+they are not part of the executable library or its native API. Verus proves
 agreement with those ranges, not the correctness of `ucd-generate` or the
 Unicode Character Database itself.
 
@@ -37,9 +38,3 @@ With a Rust/Verus toolchain on `PATH` (or configured via `VERIKIT_VERUS_BIN` and
 ```sh
 cargo vk check-all
 ```
-
-A separate CI job runs `sh xtask/check-ucd.sh`. It downloads Unicode 18.0.0
-`DerivedCoreProperties.txt`, checks its pinned SHA-256 and compares both XID
-properties code point by code point with the proof arrays. This check needs
-`curl`, `sha256sum` and `rustc`, not Verus. `cargo vk check-all` does not
-fetch Unicode data.
