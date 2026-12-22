@@ -5,7 +5,7 @@
       "context": "unsafe { LEAF.0.get_unchecked(offset) }.wrapping_shr(ch as u32 % 8) & 1 != 0",
       "file": "src/lib.rs",
       "kind": "unsafe",
-      "line": 335,
+      "line": 336,
       "reason": "is_xid_start and is_xid_continue preserve the upstream unchecked reads; Verus proves offset < LEAF_DATA@.len() from the concrete trie tables and vstd's slice contract."
     },
     {
@@ -13,7 +13,7 @@
       "context": "unsafe { LEAF.0.get_unchecked(offset) }.wrapping_shr(ch as u32 % 8) & 1 != 0",
       "file": "src/lib.rs",
       "kind": "unsafe",
-      "line": 351,
+      "line": 352,
       "reason": "is_xid_start and is_xid_continue preserve the upstream unchecked reads; Verus proves offset < LEAF_DATA@.len() from the concrete trie tables and vstd's slice contract."
     }
   ],

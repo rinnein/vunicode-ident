@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "files": {
     "lib.rs": {
       "budget": 22,
       "mainline_apis": 2,
-      "proof_all": 96,
-      "proof_to_exec_ratio": 8.182,
+      "proof_all": 92,
+      "proof_to_exec_ratio": 7.818,
       "rust_mode": 69,
-      "spec_all": 84,
+      "spec_all": 80,
       "trusted": 0,
       "unplanned": 0,
       "unverified": 0,
@@ -15,27 +15,13 @@
       "verified_exec": 22,
       "verified_pct": 100.0
     },
-    "specs/ranges.rs": {
+    "ranges.rs": {
       "budget": 0,
       "mainline_apis": 0,
       "proof_all": 83,
       "proof_to_exec_ratio": 170.0,
-      "rust_mode": 26,
+      "rust_mode": 28,
       "spec_all": 87,
-      "trusted": 0,
-      "unplanned": 0,
-      "unverified": 0,
-      "verified_apis": 0,
-      "verified_exec": 0,
-      "verified_pct": 0.0
-    },
-    "specs/ucd.rs": {
-      "budget": 0,
-      "mainline_apis": 0,
-      "proof_all": 0,
-      "proof_to_exec_ratio": 0.0,
-      "rust_mode": 362,
-      "spec_all": 0,
       "trusted": 0,
       "unplanned": 0,
       "unverified": 0,
@@ -56,16 +42,30 @@
       "verified_apis": 0,
       "verified_exec": 12,
       "verified_pct": 100.0
+    },
+    "ucd.rs": {
+      "budget": 0,
+      "mainline_apis": 0,
+      "proof_all": 0,
+      "proof_to_exec_ratio": 305.0,
+      "rust_mode": 7,
+      "spec_all": 305,
+      "trusted": 0,
+      "unplanned": 0,
+      "unverified": 0,
+      "verified_apis": 0,
+      "verified_exec": 0,
+      "verified_pct": 0.0
     }
   },
-  "sha": "845f33a1410bc687c6506cc0f56356a73ce54d31",
+  "sha": "b6143fa91c93af1d251e599a031f6e1baebb2b73",
   "totals": {
     "budget": 34,
     "mainline_apis": 2,
-    "proof_all": 182,
-    "proof_to_exec_ratio": 10.382,
-    "rust_mode": 474,
-    "spec_all": 171,
+    "proof_all": 178,
+    "proof_to_exec_ratio": 19.118,
+    "rust_mode": 121,
+    "spec_all": 472,
     "trusted": 0,
     "unplanned": 0,
     "unverified": 0,

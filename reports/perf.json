@@ -3,22 +3,22 @@
   "modules": [
     {
       "module": "ranges",
-      "ms": 1047,
-      "rlimit": 1495781
+      "ms": 1978,
+      "rlimit": 1402275
     },
     {
       "module": "<root>",
-      "ms": 1109,
-      "rlimit": 1343247
+      "ms": 2168,
+      "rlimit": 1373710
     },
     {
       "module": "tables",
-      "ms": 0,
+      "ms": 2,
       "rlimit": 977
     }
   ],
-  "rlimit": 2840009,
-  "smt_run_ms": 2157,
-  "verified": 35,
-  "wall_ms": 3524
+  "rlimit": 2776962,
+  "smt_run_ms": 4149,
+  "verified": 32,
+  "wall_ms": 7620
 }
